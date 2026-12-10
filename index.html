@@ -1420,5 +1420,29 @@ document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;i
 let sx=null;lb.addEventListener('touchstart',e=>{sx=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
 lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));sx=null});}
 </script>
-<script>document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('.card');const i=c&&c.querySelector('.ic.i3');if(!i)return;i.classList.remove('pop');void i.offsetWidth;i.classList.add('pop')});document.addEventListener('animationend',e=>{const i=e.target.closest&&e.target.closest('.ic.i3');if(i)i.classList.remove('pop')});</script></body>
+<script>document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('.card');const i=c&&c.querySelector('.ic.i3');if(!i)return;i.classList.remove('pop');void i.offsetWidth;i.classList.add('pop')});document.addEventListener('animationend',e=>{const i=e.target.closest&&e.target.closest('.ic.i3');if(i)i.classList.remove('pop')});</script><div id="att" hidden style="position:fixed;inset:0;z-index:9999;background:rgba(42,26,30,.55);display:flex;align-items:center;justify-content:center;padding:20px">
+ <div role="dialog" aria-modal="true" aria-labelledby="attT" style="max-width:440px;width:100%;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3);font-family:inherit">
+  <div style="background:#7b1530;color:#fff;padding:18px 22px"><div style="font-size:13px;color:#f6c9d4">ยืนยันช่วงเวลาที่จะมาร่วมงาน</div><div id="attT" style="font-size:20px;font-weight:700;margin-top:2px">กำลังบันทึก…</div></div>
+  <div id="attB" style="padding:18px 22px;font-size:15.5px;line-height:1.7;color:#2a1a1e">กรุณารอสักครู่</div>
+  <div style="padding:0 22px 20px"><button type="button" id="attX" style="width:100%;border:0;border-radius:12px;background:#fbe6eb;color:#7b1530;font:inherit;font-weight:700;padding:12px;cursor:pointer">ดูรายละเอียดงาน</button></div>
+ </div>
+</div>
+<script>
+/* ปุ่มในอีเมลขอยืนยันช่วงเวลา (Attend.gs SITE_URL) → ?attend=1&no=..&s=..&t=.. → บันทึกผ่าน Apps Script แบบไม่ผูกบัญชี Google */
+(()=>{const q=new URLSearchParams(location.search);if(!q.get('attend'))return;
+const box=document.getElementById('att'),T=document.getElementById('attT'),B=document.getElementById('attB');
+const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const close=()=>{box.hidden=true;history.replaceState(null,'',location.pathname+location.hash)};
+document.getElementById('attX').onclick=close;box.addEventListener('click',ev=>{if(ev.target===box)close()});
+box.hidden=false;box.style.display='flex';
+const fail=m=>{T.textContent='บันทึกไม่สำเร็จ';B.innerHTML=m+'<br><br>แจ้งช่วงที่จะมาได้ทาง LINE หรือโทร 053-875000'};
+if(!API_URL){T.textContent='ตัวอย่างหน้ายืนยัน';B.textContent='หน้านี้จะบันทึกช่วงเวลาเมื่อเว็บเชื่อมกับ Google Sheet แล้ว';return}
+const u=API_URL+'?action=attendjson&no='+encodeURIComponent(q.get('no')||'')+'&s='+encodeURIComponent(q.get('s')||'')+'&t='+encodeURIComponent(q.get('t')||'');
+fetch(u,{credentials:'omit'}).then(r=>r.json()).then(d=>{
+ if(d.ok){T.textContent='✓ บันทึกเรียบร้อย ขอบคุณครับ';B.innerHTML='<b>'+e(d.name)+'</b> ('+e(d.no)+')<br>เข้าร่วม: <b>'+e(d.sess)+'</b><br><br>ถ้าเปลี่ยนแผน กดปุ่มอื่นในอีเมลเดิมได้ตลอด ระบบจะบันทึกค่าล่าสุด'}
+ else if(d.error==='notfound')fail('ไม่พบเลขที่ '+e(d.no||''));
+ else fail('ลิงก์ไม่ถูกต้อง กรุณากดปุ่มจากอีเมลอีกครั้ง');
+}).catch(()=>fail('เชื่อมต่อระบบไม่ได้ ลองใหม่อีกครั้ง'));})();
+</script>
+</body>
 </html>
