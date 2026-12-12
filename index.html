@@ -1180,7 +1180,7 @@ const norm=t=>{t=t.replace(/\s+/g,'');return PROGS.find(p=>p.replace(/\s+/g,'')=
 const SFX=(()=>{const d=new Date();return false&&d.getFullYear()===2026&&d.getMonth()===11?'-santa':''})();
 const U=p=>/^วิศวกรรม/.test(p)?'เกียร์':'รุ่น';
 // ป้ายรุ่นรายตัว: วิศวกรรม = เกียร์ N · สาขาอื่น = ปีเข้า (พ.ศ. 2 หลักท้าย)
-const SY={'วิทยาศาสตร์และเทคโนโลยีการอาหาร':2537,'เทคโนโลยีหลังการเก็บเกี่ยว':2538,'เทคโนโลยียางและพอลิเมอร์':2548};
+const SY={'วิทยาศาสตร์และเทคโนโลยีการอาหาร':2526,'เทคโนโลยีหลังการเก็บเกี่ยว':2538,'เทคโนโลยียางและพอลิเมอร์':2548};
 const L=(p,i)=>SY[p]?'ปีเข้า '+String((SY[p]+Number(i)-1)%100).padStart(2,'0'):'เกียร์ '+i;
 const SHORT={'วิศวกรรมเกษตร':'วิศวกรรมเกษตร','วิศวกรรมอาหาร':'วิศวกรรมอาหาร','วิทยาศาสตร์และเทคโนโลยีการอาหาร':'วิทย์ฯ อาหาร','เทคโนโลยีหลังการเก็บเกี่ยว':'หลังการเก็บเกี่ยว','เทคโนโลยียางและพอลิเมอร์':'ยางและพอลิเมอร์'};
 /* รุ่นที่มากที่สุดเท่ากันหลายรุ่น: แสดงทุกรุ่น (สูงสุด 3 + และอีก N รุ่น) */
@@ -1304,7 +1304,7 @@ render();
 /* ===== ฟอร์มลงทะเบียนบนเว็บ → Apps Script → Sheet แท็บ ลงทะเบียน ===== */
 /* เลขบัญชี: ใส่ค่าจริงเมื่อฝ่ายการเงินแจ้ง */
 var BANK={name:'โครงการจัดงานครบรอบ 30 ปี คณะวิศวกรรมและอุตสาหกรรมเกษตร',bank:'',no:''};
-var START_YEAR={'วิศวกรรมเกษตร':2537,'วิศวกรรมอาหาร':2537,'วิทยาศาสตร์และเทคโนโลยีการอาหาร':2537,'เทคโนโลยีหลังการเก็บเกี่ยว':2538,'เทคโนโลยียางและพอลิเมอร์':2548},FIRST_INTAKE={'วิศวกรรมอาหาร':2545},LAST_INTAKE=2566;
+var START_YEAR={'วิศวกรรมเกษตร':2537,'วิศวกรรมอาหาร':2537,'วิทยาศาสตร์และเทคโนโลยีการอาหาร':2526,'เทคโนโลยีหลังการเก็บเกี่ยว':2538,'เทคโนโลยียางและพอลิเมอร์':2548},FIRST_INTAKE={'วิศวกรรมอาหาร':2545},LAST_INTAKE=2566;
 function cohortOf(p,y){const s=START_YEAR[p];y=parseInt(y,10);if(!s||!(y>0))return 0;if(y<(FIRST_INTAKE[p]||s)||y>LAST_INTAKE)return 0;return y-s+1}
 function fileToData(f){return new Promise((ok,no)=>{if(f.type==='application/pdf'){if(f.size>6e6)return no('ไฟล์ PDF ใหญ่เกิน 6 MB');const r=new FileReader();r.onload=()=>ok({type:f.type,data:r.result});r.onerror=()=>no('อ่านไฟล์ไม่ได้');r.readAsDataURL(f);return}
 const img=new Image();img.onload=()=>{const m=1600,k=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);ok({type:'image/jpeg',data:c.toDataURL('image/jpeg',.82)})};img.onerror=()=>no('อ่านรูปไม่ได้ ลองเลือกรูปใหม่');img.src=URL.createObjectURL(f)})}
