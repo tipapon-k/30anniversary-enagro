@@ -1040,11 +1040,7 @@ label.cons input[type=checkbox]{height:20px!important;min-height:0!important;wid
   <div class="figs"><div><b id="sTot">0</b><span>ผู้ลงทะเบียนทั้งหมด</span></div><div><b id="sProg">0/5</b><span>หลักสูตรที่ลงทะเบียนแล้ว</span></div><div><b id="sCoh">0</b><span>รุ่นที่ลงทะเบียนรวมทุกหลักสูตร</span></div><div><b id="sTop">–</b><span id="sTopL">รุ่นที่มามากที่สุด</span></div></div>
   <div class="progs" id="progs"></div>
   <p class="note" id="srcNote" style="font-size:13.5px;color:var(--gray);margin-top:12px">ยอดที่แสดงอยู่เป็นข้อมูลตัวอย่าง จะอัปเดตเป็นยอดจริงเมื่อเปิดรับลงทะเบียน</p>
-  <details class="imp"><summary>สำหรับฝ่ายเลขานุการ: วางรายชื่อผู้ลงทะเบียนเพื่ออัปเดตยอด</summary>
-    <p style="color:var(--gray)">วางข้อมูลจาก Google Sheet หรือ Excel บรรทัดละ 1 คน ในรูปแบบ <b>หลักสูตร, รุ่น</b> เช่น “วิศวกรรมเกษตร, 12” (คั่นด้วยจุลภาคหรือ Tab ก็ได้) ยอดจะแสดงเฉพาะในเครื่องที่วาง</p>
-    <label for="csv" style="display:block;margin:8px 0 4px">ข้อมูลผู้ลงทะเบียน</label><textarea id="csv" placeholder="วิศวกรรมเกษตร, 12&#10;วิศวกรรมอาหาร, 5"></textarea>
-    <div class="bt"><button class="btn m sm" type="button" id="impGo">อัปเดตยอด</button><button class="btn sm" type="button" id="impReset" style="border-color:var(--line);color:var(--ink);background:var(--paper)">กลับไปใช้ข้อมูลตัวอย่าง</button></div><p id="impMsg" style="margin-top:8px;color:var(--gray)"></p>
-  </details>
+  
   <div class="send" id="send">
     <div class="sh"><div><span class="tag">มาไม่ได้ แต่ใจมาถึง</span><h3>ส่งความคิดถึงกลับบ้าน</h3><p>ศิษย์เก่าที่ไม่ได้ร่วมงาน แต่สั่งของที่ระลึกและชำระเงินแล้ว นับแยกจากยอดผู้ร่วมงานด้านบน (นับเป็นคน ไม่นับซ้ำ)</p></div><div class="sm2"><span class="bubble" id="sSay">ส่งมาแล้ว 0 คน!</span><span class="mwrap"><svg class="masc" style="--w:96px" viewBox="0 0 200 262" role="img" aria-label="มาสคอตน้องเฟืองถือถุงของที่ระลึก"><use href="#mascot-sack"/></svg><span class="hearts" aria-hidden="true"><svg viewBox="0 0 24 22" style="--x:-6px;--d:0s;--s:1"><path d="M12 21 C5 15 1 11 1 6.5 1 3.4 3.4 1 6.5 1 8.6 1 10.6 2.2 12 4 13.4 2.2 15.4 1 17.5 1 20.6 1 23 3.4 23 6.5 23 11 19 15 12 21Z"/></svg><svg viewBox="0 0 24 22" style="--x:10px;--d:0.9s;--s:0.75"><path d="M12 21 C5 15 1 11 1 6.5 1 3.4 3.4 1 6.5 1 8.6 1 10.6 2.2 12 4 13.4 2.2 15.4 1 17.5 1 20.6 1 23 3.4 23 6.5 23 11 19 15 12 21Z"/></svg><svg viewBox="0 0 24 22" style="--x:-14px;--d:1.8s;--s:0.85"><path d="M12 21 C5 15 1 11 1 6.5 1 3.4 3.4 1 6.5 1 8.6 1 10.6 2.2 12 4 13.4 2.2 15.4 1 17.5 1 20.6 1 23 3.4 23 6.5 23 11 19 15 12 21Z"/></svg><svg viewBox="0 0 24 22" style="--x:4px;--d:2.7s;--s:0.65"><path d="M12 21 C5 15 1 11 1 6.5 1 3.4 3.4 1 6.5 1 8.6 1 10.6 2.2 12 4 13.4 2.2 15.4 1 17.5 1 20.6 1 23 3.4 23 6.5 23 11 19 15 12 21Z"/></svg></span></span></div></div>
     <div class="sfig"><div><b id="dTot">0</b><span>ศิษย์เก่าที่ส่งความคิดถึง</span></div><div><b id="dProg">0/5</b><span>หลักสูตร</span></div><div><b id="dCoh">0</b><span>รุ่นรวมทุกหลักสูตร</span></div></div>
@@ -1218,11 +1214,7 @@ if(API_URL){const pullS=()=>fetch(API_URL+'?action=summary').then(r=>r.json()).t
 drawSum(d.programs);$('srcNote').textContent='ยอดจริงจากระบบลงทะเบียน (นับเฉพาะผู้ที่ชำระเงินแล้ว) · อัปเดตล่าสุด '+d.updated;
 if(d.send){drawSend(d.send);$('sNote').innerHTML='ยอดจริงจากคำสั่งซื้อที่ชำระเงินแล้ว · อัปเดตล่าสุด '+d.updated+' · <a href="order.html" style="color:var(--accent)">สั่งของที่ระลึก</a>'}}).catch(()=>{});
 pullS();setInterval(pullS,60000)}
-$('impGo').addEventListener('click',()=>{const m={};PROGS.forEach(p=>m[p]={});let ok=0,bad=0;
-$('csv').value.split(/\n/).forEach(line=>{if(!line.trim())return;const [a,b]=line.split(/[,\t]/);const p=norm(a||'');const k=parseInt((b||'').replace(/\D/g,''));if(p&&k>0){m[p][k]=(m[p][k]||0)+1;ok++}else bad++});
-if(!ok){$('impMsg').textContent='ไม่พบข้อมูลที่อ่านได้ ตรวจรูปแบบ “หลักสูตร, รุ่น” อีกครั้ง';return}
-drawSum(PROGS.map(p=>[p,m[p]]));$('srcNote').textContent='ยอดจากข้อมูลที่วางในเครื่องนี้';$('impMsg').textContent=`อ่านได้ ${ok} รายการ${bad?` · ข้ามไป ${bad} บรรทัดที่อ่านไม่ได้`:''}`});
-$('impReset').addEventListener('click',()=>{drawSum(sample());$('srcNote').textContent='ยอดที่แสดงอยู่เป็นข้อมูลตัวอย่าง จะอัปเดตเป็นยอดจริงเมื่อเปิดรับลงทะเบียน';$('impMsg').textContent=''});
+
 
 // icons
 const I={
