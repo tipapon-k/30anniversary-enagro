@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#7b1530">
+<title>เช็กอิน · งานครบรอบ 30 ปี</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#fbf5ee;color:#2a1a1e;font-family:'Noto Sans Thai','Leelawadee UI',Thonburi,'Sukhumvit Set',Tahoma,sans-serif;-webkit-text-size-adjust:100%}
+header{background:#7b1530;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 12px;position:sticky;top:0;z-index:5}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:17px;margin:0;font-weight:700}
+.cnt{font-size:15px;font-weight:700;background:rgba(255,255,255,.16);padding:4px 12px;border-radius:20px;white-space:nowrap}
+.seg{display:flex;background:rgba(255,255,255,.14);border-radius:12px;padding:3px;margin-top:10px}
+.seg button{flex:1;border:0;background:none;color:#fff;font:inherit;font-size:15px;font-weight:600;padding:9px 6px;border-radius:9px}
+.seg button.on{background:#fff;color:#7b1530}
+main{max-width:520px;margin:0 auto;padding:14px 14px 40px}
+#cam{position:relative;border-radius:18px;overflow:hidden;background:#1d1013;aspect-ratio:1/1;max-height:62vh;margin:0 auto}
+#reader{width:100%;height:100%}
+#reader video{object-fit:cover!important;width:100%!important;height:100%!important}
+#camMsg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px;gap:12px;font-size:15px}
+.btn{border:0;font:inherit;font-weight:700;font-size:16px;border-radius:14px;padding:13px 18px;cursor:pointer}
+.b1{background:#7b1530;color:#fff}.b2{background:#fbe6eb;color:#7b1530}.b3{background:#fff;color:#7b1530;border:1.5px solid #e3cdd3}
+.find{display:flex;gap:8px;margin-top:12px}
+.find input{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:1.5px solid #e3cdd3;background:#fff}
+.hint{font-size:12.5px;color:#7a6b6f;margin:6px 2px 0}
+#res{margin-top:14px;display:grid;gap:10px}
+.card{background:#fff;border-radius:18px;border:2px solid #eadcd6;padding:14px 16px}
+.card.ok{border-color:#2e8b57;background:#f1fbf4}.card.warn{border-color:#e0a100;background:#fffaeb}.card.bad{border-color:#b3261e;background:#fdf0ef}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:20px;margin-bottom:6px}
+.t-ok{background:#2e8b57;color:#fff}.t-warn{background:#e0a100;color:#fff}.t-bad{background:#b3261e;color:#fff}
+.nm{font-size:20px;font-weight:700;line-height:1.35}
+.who{color:#b8456b;font-weight:600;font-size:15px;margin-top:2px}
+.no{font-size:13px;color:#7a6b6f;letter-spacing:.04em}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0 12px;font-size:15px}
+dt{color:#7a6b6f}dd{margin:0;font-weight:600}
+.big{font-size:16.5px;font-weight:700;background:#fbe6eb;color:#7b1530;border-radius:12px;padding:8px 12px;margin:0 0 12px}
+.acts{display:flex;gap:8px}.acts .btn{flex:1}
+.opt{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.opt select{flex:1;min-width:0;font:inherit;font-size:14.5px;font-weight:600;padding:8px 10px;border-radius:10px;border:0;background:rgba(255,255,255,.95);color:#7b1530}
+.opt label{display:flex;gap:6px;align-items:center;white-space:nowrap;font-weight:600}
+.opt input{width:20px;height:20px;accent-color:#fff;margin:0}
+#laneTxt{display:none}
+.gl{font-size:13px;font-weight:700;color:#7b1530;margin:2px 0 4px}
+.give{list-style:none;margin:0 0 12px;padding:10px 14px;background:#fbe6eb;border-radius:12px;display:grid;gap:4px}
+.give li{font-size:18px;font-weight:700;color:#2a1a1e;line-height:1.4}
+.give li:before{content:'▸ ';color:#7b1530}
+.done .give li{font-size:21px}
+.kid{font-size:15px;font-weight:600;color:#6d4c00;margin:-4px 0 10px}
+.nextb{width:100%;margin-top:2px}
+.empty{text-align:center;color:#7a6b6f;padding:18px 8px;font-size:15px}
+#gate{max-width:420px;margin:60px auto;padding:20px;text-align:center;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+ <div class="hrow"><h1>เช็กอิน · งานครบรอบ 30 ปี</h1><span class="cnt" id="cnt">– / – คน</span></div>
+ <div class="seg" id="seg"><button data-s="day">กลางวัน (ที่คณะ)</button><button data-s="night">ค่ำ (Gala Dinner)</button></div>
+ <div class="opt"><span>แถว</span><select id="lane" aria-label="แถวนี้"><option value="">ทุกสาขา</option><option>วิศวกรรมเกษตร</option><option>วิศวกรรมอาหาร</option><option>วิทยาศาสตร์และเทคโนโลยีการอาหาร</option><option>เทคโนโลยีหลังการเก็บเกี่ยว</option><option>เทคโนโลยียางและพอลิเมอร์</option></select><label><input type="checkbox" id="auto">เช็กอินอัตโนมัติ</label><span id="laneTxt"></span></div>
+</header>
+<div id="gate" hidden>
+ <b>ลิงก์นี้ไม่มีรหัสเช็กอิน</b><br>กรุณาเปิดจากลิงก์ที่ได้รับจากฝ่ายลงทะเบียน
+</div>
+<main id="app">
+ <div id="cam"><div id="reader"></div>
+  <div id="camMsg"><div>สแกน QR Code บนบัตรเข้างาน</div><button class="btn b1" id="camGo">เปิดกล้อง</button></div>
+ </div>
+ <form class="find" id="find" autocomplete="off">
+  <input id="q" placeholder="พิมพ์เลขที่ / เบอร์โทร / ชื่อ" enterkeyhint="search">
+  <button class="btn b1" type="submit">ค้นหา</button>
+ </form>
+ <p class="hint">ใช้เครื่องสแกน USB กับคอมพิวเตอร์ได้ด้วย: คลิกช่องค้นหาแล้วสแกน</p>
+ <div id="res"></div>
+</main>
+<script src="qrscan.min.js"></script>
+<script>
+var API_URL='https://script.google.com/macros/s/AKfycbxDNjZKnvxNhQlEi9088VOZURgc3XVbQoM_hnnph5FDuaWlsQ0hkPV5_HN9TRCPJDrnNA/exec';
+(function(){
+var $=function(id){return document.getElementById(id)};
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+// รหัสจากลิงก์ #k=... เก็บไว้ในเครื่อง แล้วลบออกจากแถบที่อยู่
+var m=location.hash.match(/k=([A-Za-z0-9]+)/);
+if(m){store.set('ck_key',m[1]);try{history.replaceState(null,'',location.pathname)}catch(e){}}
+var KEY=store.get('ck_key');
+if(!KEY){$('gate').hidden=false;$('app').hidden=true;return}
+
+// ช่วงเวลา
+var S=store.get('ck_sess')||(new Date().getHours()>=15?'night':'day');
+function segUI(){[].forEach.call($('seg').children,function(b){b.classList.toggle('on',b.dataset.s===S)})}
+segUI();
+$('seg').onclick=function(e){var s=e.target.dataset&&e.target.dataset.s;if(!s||s===S)return;S=s;store.set('ck_sess',S);segUI();$('res').innerHTML='';api({op:'find',q:''}).catch(function(){})};
+
+// แถวตามสาขา · เช็กอินอัตโนมัติ
+var LANE=store.get('ck_lane')||'';
+var AUTO=store.get('ck_auto')!=='0';
+$('lane').value=LANE;
+$('auto').checked=AUTO;
+function laneUI(){$('laneTxt').textContent=LANE?'แถวนี้: '+LANE:'แถวนี้: ทุกสาขา'}
+laneUI();
+$('lane').onchange=function(){LANE=this.value;store.set('ck_lane',LANE);laneUI()};
+$('auto').onchange=function(){AUTO=this.checked;store.set('ck_auto',AUTO?'1':'0')};
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function api(p){
+  p.k=KEY;p.s=S;p.action='ck';p._=Date.now();
+  var qs=Object.keys(p).map(function(k){return k+'='+encodeURIComponent(p[k])}).join('&');
+  return fetch(API_URL+'?'+qs,{credentials:'omit'}).then(function(r){return r.json()}).then(function(d){
+    if(d&&d.error==='key'){$('res').innerHTML='<div class="card bad"><span class="tag t-bad">รหัสลิงก์ไม่ถูกต้อง</span><div>ขอลิงก์เช็กอินใหม่จากฝ่ายเลขานุการ</div></div>';throw 0}
+    if(d&&d.count)$('cnt').textContent=d.count.here+' / '+d.count.expect+' คน';
+    return d;
+  });
+}
+function beep(ok){try{var a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=ok?880:220;o.connect(g);g.connect(a.destination);g.gain.value=.15;o.start();o.stop(a.currentTime+(ok?.12:.35))}catch(e){}if(navigator.vibrate)navigator.vibrate(ok?60:[80,60,80])}
+
+// รายการที่ต้องแจก
+function gives(it){
+  var g=['ป้ายชื่อ'];
+  if(!it.guest&&it.size)g.push('เสื้อไซซ์ <b>'+esc(it.size)+'</b>');
+  g.push(esc(it.wrist.replace(/^แจก/,'')));
+  (it.extras||[]).forEach(function(x){g.push(esc(x))});
+  return g;
+}
+function giveBox(it){return '<ul class="give">'+gives(it).map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}
+var laneOK=function(it){return !LANE||it.prog===LANE};
+
+var items=[];
+function card(it,i){
+  var wrong=!laneOK(it);
+  var st=!it.paid?'bad':(it.here||it.off||wrong)?'warn':'ok';
+  var tag=!it.paid?'<span class="tag t-bad">ยังไม่ชำระเงิน ('+esc(it.paidText)+') ส่งโต๊ะแก้ปัญหา</span>':
+    it.here?'<span class="tag t-warn">เช็กอินแล้ว'+(it.hereAt?' เวลา '+esc(it.hereAt)+' น.':'')+'</span>':
+    wrong?'<span class="tag t-warn">สาขา '+esc(it.prog||'ไม่ระบุ')+' · ไม่ใช่แถวนี้</span>':
+    it.off?'<span class="tag t-warn">แจ้งไว้: '+esc(it.sess)+' · เช็กอินได้ แล้วแจ้งฝ่ายอาหาร</span>':'<span class="tag t-ok">พร้อมเช็กอิน</span>';
+  var who=it.guest?'ผู้ติดตาม'+(it.withName?' ของ '+esc(it.withName):'')+(it.prog?' · '+esc(it.prog):''):esc(it.prog)+(it.coh?' · '+esc(it.coh):'');
+  var dl='';
+  function row(k,v){if(v)dl+='<dt>'+k+'</dt><dd>'+v+'</dd>'}
+  row('เด็ก',it.kids?it.kids+' คน (ไม่แจกสายรัด)':'');
+  row('ช่วงที่มา',esc(it.sess));
+  row('อาหาร',esc(it.diet));
+  var acts=!it.paid?'':it.here?'<button class="btn b3" data-i="'+i+'" data-on="0">ยกเลิกเช็กอิน</button>':
+    '<button class="btn b1" data-i="'+i+'" data-on="1">✓ เช็กอิน'+(wrong?'ที่แถวนี้':'')+'</button>';
+  return '<div class="card '+st+'">'+tag+'<div class="nm">'+esc(it.name)+(it.nick?' ('+esc(it.nick)+')':'')+'</div><div class="who">'+who+'</div><div class="no">'+esc(it.no)+'</div>'+
+    (dl?'<dl>'+dl+'</dl>':'')+(it.paid&&!it.here?'<div class="gl">แจก</div>'+giveBox(it):'')+(acts?'<div class="acts">'+acts+'</div>':'')+'</div>';
+}
+var NEXT='<button class="btn b2 nextb" data-next>สแกนคนต่อไป</button>';
+function okCard(it,at,i){
+  return '<div class="card ok done"><span class="tag t-ok">✓ เช็กอินแล้ว '+esc(at)+' น.</span>'+
+    '<div class="nm">'+esc(it.name)+(it.nick?' ('+esc(it.nick)+')':'')+'</div><div class="who">'+(it.guest?'ผู้ติดตาม · ':'')+esc(it.prog)+(it.coh?' · '+esc(it.coh):'')+'</div>'+
+    '<div class="gl">แจก</div>'+giveBox(it)+(it.kids?'<div class="kid">เด็ก '+it.kids+' คน · ไม่แจกสายรัด</div>':'')+(it.diet?'<div class="kid">อาหาร: '+esc(it.diet)+'</div>':'')+
+    '<div class="acts"><button class="btn b3" data-i="'+i+'" data-on="0">ยกเลิก (สแกนผิดคน)</button></div></div>'+NEXT;
+}
+function show(d){
+  items=d.items||[];
+  if(!items.length){$('res').innerHTML=d.q?'<div class="card bad"><span class="tag t-bad">ไม่พบ</span><div>'+esc(d.q)+' · ลองค้นด้วยเบอร์โทรหรือชื่อ หรือส่งโต๊ะแก้ปัญหา</div></div>'+NEXT:'';if(d.q)beep(false);return}
+  $('res').innerHTML=items.map(card).join('')+NEXT;
+  var one=items.length===1?items[0]:null;
+  beep(!!one&&one.paid&&!one.here&&!one.off&&laneOK(one));
+  $('res').scrollIntoView({behavior:'smooth',block:'start'});
+}
+var resumeT=null;
+function mark(i,on,btn){
+  var it=items[i];if(!it)return;
+  if(btn){btn.disabled=true;btn.textContent='กำลังบันทึก…'}
+  return api({op:'mark',row:it.row,no:it.no,on:on?'1':'0'}).then(function(d){
+    if(!d.ok){if(btn){btn.disabled=false;btn.textContent='ลองอีกครั้ง'}alert(d.error==='unpaid'?'ยังไม่ชำระเงิน':'บันทึกไม่ได้ ลองค้นหาใหม่');return}
+    it.here=d.here;it.hereAt=d.at;
+    if(on){$('res').innerHTML=okCard(it,d.at,i);beep(true);$('res').scrollIntoView({behavior:'smooth',block:'start'});
+      // กล้องพร้อมสแกนคนต่อไปเอง การ์ดเขียวค้างไว้จนกว่าจะสแกนคนใหม่
+      resumeT=setTimeout(function(){if(qr&&running){try{qr.resume()}catch(e){}}},1200)}
+    else{clearTimeout(resumeT);show({items:items})}
+  }).catch(function(e){if(e!==0){if(btn){btn.disabled=false;btn.textContent='ลองอีกครั้ง'}else{$('res').innerHTML='<div class="card bad"><span class="tag t-bad">บันทึกไม่ได้</span><div>ตรวจสัญญาณอินเทอร์เน็ต แล้วสแกนอีกครั้ง</div></div>'+NEXT;beep(false)}}});
+}
+function search(q,fromScan){
+  q=String(q||'').trim();if(!q)return;
+  clearTimeout(resumeT);
+  $('res').innerHTML='<div class="empty">กำลังค้นหา '+esc(q)+' …</div>';
+  api({op:'find',q:q}).then(function(d){
+    var it=(d.items||[]).length===1?d.items[0]:null;
+    // เช็กอินอัตโนมัติ: สแกน QR เจอ 1 คน ชำระแล้ว ยังไม่เคยเช็กอิน มาตรงช่วงที่แจ้ง และอยู่แถวนี้
+    if(fromScan&&AUTO&&it&&it.paid&&!it.here&&!it.off&&laneOK(it)){items=d.items;return mark(0,true)}
+    show(d);
+  }).catch(function(e){if(e!==0){$('res').innerHTML='<div class="card bad"><span class="tag t-bad">เชื่อมต่อไม่ได้</span><div>ตรวจสัญญาณอินเทอร์เน็ต แล้วลองอีกครั้ง</div></div>'+NEXT;beep(false)}});
+}
+$('find').onsubmit=function(e){e.preventDefault();pause();var v=$('q').value;$('q').value='';$('q').blur();
+  // เครื่องสแกน USB พิมพ์เลขที่เต็มแล้วกด Enter: ถือเป็นการสแกน
+  search(v,/^EA\d{2}-\d{4}$/i.test(v.trim())||/^[ฎำ][ฤฟ]/.test(v.trim()))};
+$('res').onclick=function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-next')){$('res').innerHTML='';resume();return}
+  var i=+b.dataset.i,it=items[i];if(!it)return;
+  var on=b.dataset.on==='1';
+  if(!on&&!confirm('ยกเลิกเช็กอินของ '+it.name+' ?'))return;
+  mark(i,on,b);
+};
+
+// กล้อง
+var qr=null,running=false,last='',lastAt=0;
+function onScan(t){
+  var now=Date.now();t=String(t||'').trim();
+  if(t===last&&now-lastAt<30000)return;   // QR เดิมค้างหน้ากล้อง ไม่ค้นซ้ำภายใน 30 วินาที
+  last=t;lastAt=now;pause();search(t,true);
+}
+function startCam(){
+  $('camMsg').innerHTML='<div>กำลังเปิดกล้อง…</div>';
+  qr=qr||new Html5Qrcode('reader',{formatsToSupport:[Html5QrcodeSupportedFormats.QR_CODE],verbose:false});
+  qr.start({facingMode:'environment'},{fps:12,qrbox:function(w,h){var s=Math.floor(Math.min(w,h)*.72);return{width:s,height:s}}},onScan,function(){})
+    .then(function(){running=true;$('camMsg').style.display='none';store.set('ck_cam','1')})
+    .catch(function(){$('camMsg').innerHTML='<div>เปิดกล้องไม่ได้<br><small>อนุญาตให้เว็บนี้ใช้กล้องในการตั้งค่าเบราว์เซอร์ แล้วกดอีกครั้ง หรือพิมพ์ค้นหาด้านล่าง</small></div><button class="btn b1" id="camGo2">ลองอีกครั้ง</button>';$('camGo2').onclick=startCam});
+}
+function pause(){if(qr&&running){try{qr.pause(true)}catch(e){}}}
+function resume(){if(qr&&running){try{qr.resume()}catch(e){}}last='';}
+$('camGo').onclick=startCam;
+if(store.get('ck_cam')==='1')startCam();
+api({op:'find',q:''}).catch(function(){});
+setInterval(function(){if(!document.hidden)api({op:'find',q:''}).catch(function(){})},60000);
+})();
+</script>
+</body>
+</html>
