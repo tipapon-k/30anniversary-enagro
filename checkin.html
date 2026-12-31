@@ -79,6 +79,7 @@ dt{color:#7a6b6f}dd{margin:0;font-weight:600}
 var API_URL='https://script.google.com/macros/s/AKfycbxDNjZKnvxNhQlEi9088VOZURgc3XVbQoM_hnnph5FDuaWlsQ0hkPV5_HN9TRCPJDrnNA/exec';
 (function(){
 var $=function(id){return document.getElementById(id)};
+var CNT=null;function cntUI(){if(CNT)document.getElementById('cnt').textContent=CNT.here+' / '+CNT.expect+' คน'}
 var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 // รหัสจากลิงก์ #k=... เก็บไว้ในเครื่อง แล้วลบออกจากแถบที่อยู่
 var m=location.hash.match(/k=([A-Za-z0-9]+)/);
@@ -108,7 +109,7 @@ function api(p){
   var qs=Object.keys(p).map(function(k){return k+'='+encodeURIComponent(p[k])}).join('&');
   return fetch(API_URL+'?'+qs,{credentials:'omit'}).then(function(r){return r.json()}).then(function(d){
     if(d&&d.error==='key'){$('res').innerHTML='<div class="card bad"><span class="tag t-bad">รหัสลิงก์ไม่ถูกต้อง</span><div>ขอลิงก์เช็กอินใหม่จากฝ่ายเลขานุการ</div></div>';throw 0}
-    if(d&&d.count)$('cnt').textContent=d.count.here+' / '+d.count.expect+' คน';
+    if(d&&d.count){CNT=d.count;cntUI()}
     return d;
   });
 }
@@ -165,6 +166,7 @@ function mark(i,on,btn){
   if(btn){btn.disabled=true;btn.textContent='กำลังบันทึก…'}
   return api({op:'mark',row:it.row,no:it.no,on:on?'1':'0'}).then(function(d){
     if(!d.ok){if(btn){btn.disabled=false;btn.textContent='ลองอีกครั้ง'}alert(d.error==='unpaid'?'ยังไม่ชำระเงิน':'บันทึกไม่ได้ ลองค้นหาใหม่');return}
+    if(CNT&&d.changed){CNT.here+=d.here?1:-1;cntUI()}
     it.here=d.here;it.hereAt=d.at;
     if(on){$('res').innerHTML=okCard(it,d.at,i);beep(true);$('res').scrollIntoView({behavior:'smooth',block:'start'});
       // กล้องพร้อมสแกนคนต่อไปเอง การ์ดเขียวค้างไว้จนกว่าจะสแกนคนใหม่
@@ -176,10 +178,12 @@ function search(q,fromScan){
   q=String(q||'').trim();if(!q)return;
   clearTimeout(resumeT);
   $('res').innerHTML='<div class="empty">กำลังค้นหา '+esc(q)+' …</div>';
-  api({op:'find',q:q}).then(function(d){
-    var it=(d.items||[]).length===1?d.items[0]:null;
-    // เช็กอินอัตโนมัติ: สแกน QR เจอ 1 คน ชำระแล้ว ยังไม่เคยเช็กอิน มาตรงช่วงที่แจ้ง และอยู่แถวนี้
-    if(fromScan&&AUTO&&it&&it.paid&&!it.here&&!it.off&&laneOK(it)){items=d.items;return mark(0,true)}
+  // สแกน QR + เช็กอินอัตโนมัติ: ค้นหาและบันทึกในการเรียกเดียว (op=scan)
+  var auto=fromScan&&AUTO;
+  api(auto?{op:'scan',q:q,lane:LANE}:{op:'find',q:q}).then(function(d){
+    if(d.marked&&!d.already){items=d.items;$('res').innerHTML=okCard(items[0],d.at,0);beep(true);
+      $('res').scrollIntoView({behavior:'smooth',block:'start'});
+      resumeT=setTimeout(function(){if(qr&&running){try{qr.resume()}catch(e){}}},1200);return}
     show(d);
   }).catch(function(e){if(e!==0){$('res').innerHTML='<div class="card bad"><span class="tag t-bad">เชื่อมต่อไม่ได้</span><div>ตรวจสัญญาณอินเทอร์เน็ต แล้วลองอีกครั้ง</div></div>'+NEXT;beep(false)}});
 }
