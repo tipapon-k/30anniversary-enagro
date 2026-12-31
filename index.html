@@ -1286,7 +1286,7 @@ tabs.forEach(([t])=>$(t).addEventListener('click',()=>tabs.forEach(([a,p])=>{con
 
 // registration
 const tick2='<svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#f6c9d4"/><path d="M6 11.5l3.2 3L16 8" stroke="#7b1530" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
-$('inc').innerHTML=['ร่วมกิจกรรมภาคกลางวันทั้งหมด: พิธีเปิด พิธีผูกข้อไม้ข้อมือ Faculty Tour ห้องเสวนา และนิทรรศการ','อาหารกลางวันและอาหารว่าง 2 มื้อ','Gala Dinner ณ กรีนเลค รีสอร์ท (ไม่รวมเครื่องดื่ม)','เสื้อที่ระลึกครบรอบ 30 ปี สำหรับศิษย์เก่า รับที่จุดลงทะเบียน (ผู้ติดตามซื้อเพิ่มได้ ตัวละ 350 บาท)','เด็กอายุต่ำกว่า 12 ปี เข้าฟรี แจ้งจำนวนในฟอร์ม'].map(x=>`<li>${tick2}<span>${x}</span></li>`).join('');
+$('inc').innerHTML=['ร่วมกิจกรรมภาคกลางวันทั้งหมด: พิธีเปิด พิธีผูกข้อไม้ข้อมือ Faculty Tour ห้องเสวนา และนิทรรศการ','อาหารกลางวันและอาหารว่าง 2 มื้อ','Gala Dinner ณ กรีนเลค รีสอร์ท (ไม่รวมเครื่องดื่มแอลกอฮอล์)','เสื้อที่ระลึกครบรอบ 30 ปี สำหรับศิษย์เก่า รับที่จุดลงทะเบียน (ผู้ติดตามซื้อเพิ่มได้ ตัวละ 350 บาท)','เด็กอายุต่ำกว่า 12 ปี เข้าฟรี แจ้งจำนวนในฟอร์ม'].map(x=>`<li>${tick2}<span>${x}</span></li>`).join('');
 const adds=[{id:'tote',name:'กระเป๋าผ้า',price:250},{id:'tum',name:'แก้ว สีกรมท่า',price:300},{id:'tumr',name:'แก้ว สีแดงเลือดหมู',price:300},{id:'cap',name:'หมวก',price:250}];
 const q={tote:0,tum:0,tumr:0,cap:0};const baht=n=>n.toLocaleString('th-TH')+' บาท';
 $('ads').insertAdjacentHTML('beforeend',adds.map(a=>`<div class="ad"><b>${a.name}</b><span>${baht(a.price)}</span><div class="qty"><button type="button" data-a="${a.id}" data-d="-1" aria-label="ลด ${a.name}">−</button><output id="q-${a.id}">0</output><button type="button" data-a="${a.id}" data-d="1" aria-label="เพิ่ม ${a.name}">+</button></div></div>`).join(''));
