@@ -61,7 +61,7 @@ dt{color:#7a6b6f}dd{margin:0;font-weight:600}
  <div class="opt"><span>แถว</span><select id="lane" aria-label="แถวนี้"><option value="">ทุกสาขา</option><option>วิศวกรรมเกษตร</option><option>วิศวกรรมอาหาร</option><option>วิทยาศาสตร์และเทคโนโลยีการอาหาร</option><option>เทคโนโลยีหลังการเก็บเกี่ยว</option><option>เทคโนโลยียางและพอลิเมอร์</option></select><label><input type="checkbox" id="auto">เช็กอินอัตโนมัติ</label><span id="laneTxt"></span></div>
 </header>
 <div id="gate" hidden>
- <b>ลิงก์นี้ไม่มีรหัสเช็กอิน</b><br>กรุณาเปิดจากลิงก์ที่ได้รับจากฝ่ายลงทะเบียน
+ <b>ลิงก์นี้ไม่มีรหัสเช็กอิน</b><br>กรุณาเปิดจากลิงก์เต็มที่ได้รับจากฝ่ายลงทะเบียน (ลิงก์ที่ลงท้ายด้วย #k=…)
 </div>
 <main id="app">
  <div id="cam"><div id="reader"></div>
@@ -82,9 +82,12 @@ var $=function(id){return document.getElementById(id)};
 var CNT=null;function cntUI(){if(CNT)document.getElementById('cnt').textContent=CNT.here+' / '+CNT.expect+' คน'}
 var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 // รหัสจากลิงก์ #k=... เก็บไว้ในเครื่อง แล้วลบออกจากแถบที่อยู่
+// รหัสคงไว้ในลิงก์ (#k=...) ด้วย: รีเฟรชหน้าแล้วยังใช้ได้ แม้เบราว์เซอร์ไม่เก็บข้อมูลในเครื่อง (เช่น เปิดจาก LINE หรือโหมดส่วนตัว)
+// ส่วน # ของลิงก์ไม่ถูกส่งไปที่เซิร์ฟเวอร์ของเว็บ
 var m=location.hash.match(/k=([A-Za-z0-9]+)/);
-if(m){store.set('ck_key',m[1]);try{history.replaceState(null,'',location.pathname)}catch(e){}}
-var KEY=store.get('ck_key');
+if(m)store.set('ck_key',m[1]);
+var KEY=m?m[1]:store.get('ck_key');
+if(KEY&&!m){try{history.replaceState(null,'',location.pathname+'#k='+KEY)}catch(e){}}
 if(!KEY){$('gate').hidden=false;$('app').hidden=true;return}
 
 // ช่วงเวลา
